@@ -3,16 +3,20 @@ import google.generativeai as genai
 
 import os
 import PyPDF2  # help to extract text from pdf
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
+
 
 # Flask app Initialize
 app = Flask(__name__)
 
 
-#Setup the google API KEY
-os.environ["GOOGLE_API_KEY"] = "AIzaSyBiPpMi9pa6Zai5zoHj-qWI0Q6uUgmsxNI"
-genai.configure(api_key=os.environ["GOOGLE_API_KEY"])
+# Setup the google API KEY (now from .env)
+genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
 
-#Initialize the gemini model
+# Initialize the gemini model
 model = genai.GenerativeModel("gemini-1.5-flash")
 
 #functions for check file is scam
